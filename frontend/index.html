@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>SIGFALTA AI - Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+    background:#0B1220;
+    color:white;
+    font-family:Arial;
+    padding:40px;
+}
+.card {
+    background:#1E293B;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+}
+button {
+    background:#2563EB;
+    color:white;
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>SIGFALTA AI – Web Demo</h1>
+
+<label>CFG:</label><br>
+<input type="file" id="cfg"><br><br>
+
+<label>DAT:</label><br>
+<input type="file" id="dat"><br><br>
+
+<button onclick="analisar()">Analisar</button>
+
+<div class="card" id="resultado"></div>
+
+<script>
+async function analisar(){
+
+    const cfg = document.getElementById("cfg").files[0];
+    const dat = document.getElementById("dat").files[0];
+
+    if(!cfg || !dat){
+        alert("Selecione CFG e DAT");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("cfg", cfg);
+    formData.append("dat", dat);
+
+    const response = await fetch("https://SEU-LINK-RENDER/analisar", {
+        method: "POST",
+        body: formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById("resultado").innerHTML = `
+        <h3>Resultado:</h3>
+        Tipo: ${data.tipo} <br>
+        RMS IA: ${data.rmsA} A <br>
+        RMS IB: ${data.rmsB} A <br>
+        RMS IC: ${data.rmsC} A
+    `;
+}
+</script>
+
+</body>
+</html>
